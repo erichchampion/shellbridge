@@ -10,7 +10,7 @@ struct ContentView: View {
             Text("Hello, world!")
                 .font(.largeTitle.weight(.bold))
 
-            Text("Ansible Warp")
+            Text("Shellbridge")
                 .font(.title2)
                 .foregroundStyle(.secondary)
         }

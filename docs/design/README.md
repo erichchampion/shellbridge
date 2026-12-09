@@ -1,6 +1,6 @@
-# Ansible Warp: design handoff v0.1
+# Shellbridge: design handoff v0.1
 
-Screen designs for iOS 18 and macOS 15, in light and dark mode, using the native Apple look with one accent color, Warp Teal. They are based on the [PRD](../product/ansible-warp-prd.md) v0.1 and the [architecture spec](../architecture/ansible-warp-spec.md) v0.2.
+Screen designs for iOS 18 and macOS 15, in light and dark mode, using the native Apple look with one accent color, Bridge Teal. They are based on the [PRD](../product/shellbridge-prd.md) v0.1 and the [architecture spec](../architecture/shellbridge-spec.md) v0.2.
 
 - **Live canvas** (comments, zoom): https://claude.ai/artifact/AHpAqn4QkxpdiUuYmgFzf4. The files in `canvas/` match the version published on 2026-12-05.
 - **iPad** isn't drawn. It follows the Mac layout as a split view: a sidebar of hosts, then the session.
@@ -35,11 +35,11 @@ Each board shows every screen in light and dark side by side.
 
 ## Colors
 
-The 12 foundation tokens are on the Foundations board. The 10 supporting tokens are the values the screen boards use for text on fills, tints and selection. Every color is in the asset catalog as `warp<Name>`.
+The 12 foundation tokens are on the Foundations board. The 10 supporting tokens are the values the screen boards use for text on fills, tints and selection. Every color is in the asset catalog as `sb<Name>`.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `accent` | `#007C89` | `#40C8E0` | Warp Teal: tint, primary buttons, progress (also `AccentColor`) |
+| `accent` | `#007C89` | `#40C8E0` | Bridge Teal: tint, primary buttons, progress (also `AccentColor`) |
 | `background` | `#F2F2F7` | `#000000` | Grouped screen background |
 | `surface` | `#FFFFFF` | `#1C1C1E` | Cards and rows |
 | `surfaceRaised` | `#F9F9FB` | `#2C2C2E` | Toolbars, accessory row, sheets |
@@ -74,13 +74,13 @@ The 12 foundation tokens are on the Foundations board. The 10 supporting tokens 
 In SwiftUI, Xcode generates a symbol for each color:
 
 ```swift
-Text("prod-bastion").foregroundStyle(Color.warpTextPrimary)
+Text("prod-bastion").foregroundStyle(Color.sbTextPrimary)
 Label("Secure Enclave", systemImage: "key.viewfinder")
-    .foregroundStyle(Color.warpSuccessText)
-    .background(Color.warpSuccessTint, in: .rect(cornerRadius: 6))
+    .foregroundStyle(Color.sbSuccessText)
+    .background(Color.sbSuccessTint, in: .rect(cornerRadius: 6))
 ```
 
-`AccentColor` carries the accent values, so system controls pick up Warp Teal without any code.
+`AccentColor` carries the accent values, so system controls pick up Bridge Teal without any code.
 
 ## Type, spacing and icons
 

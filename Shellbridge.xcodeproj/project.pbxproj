@@ -7,209 +7,209 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0B8CE47304F51D3D2E9B6AFA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 396C77F26B4F586B5100A856 /* Assets.xcassets */; };
-		3B7EFB8652815896E9F1EBBB /* AnsibleWarpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6DF121E20A2F97620BBF825 /* AnsibleWarpApp.swift */; };
-		5FA8F769EC5ED0565F5799E8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 396C77F26B4F586B5100A856 /* Assets.xcassets */; };
-		A05E395189BB2157583AAB67 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F063A0F26B82EA8BD447811 /* ContentView.swift */; };
-		C5857E5785ECBD124E39861F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F063A0F26B82EA8BD447811 /* ContentView.swift */; };
-		F05EBE4D2ED15D123CA68CAA /* AnsibleWarpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6DF121E20A2F97620BBF825 /* AnsibleWarpApp.swift */; };
+		407B8819297580BA27DBE7E2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B742295353D7A54AE0397E7F /* Assets.xcassets */; };
+		9CD00EC2623B206D8F1577FA /* ShellbridgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4949491CD24C3CD6F9A89F5 /* ShellbridgeApp.swift */; };
+		B0DB31566251FF9CBFA7CDE5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0890759FA4A38F757AE7B36 /* ContentView.swift */; };
+		EEE062D37D91592F0ECDB1FE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0890759FA4A38F757AE7B36 /* ContentView.swift */; };
+		F2563CEB19614FC50850DCE9 /* ShellbridgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4949491CD24C3CD6F9A89F5 /* ShellbridgeApp.swift */; };
+		FDDABA8277BFC1E7C4E48360 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B742295353D7A54AE0397E7F /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0F063A0F26B82EA8BD447811 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		208BC0DB6013C8BD9AB339C6 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
-		25898E67A5DAEDBAF1558955 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
-		396C77F26B4F586B5100A856 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A6DF121E20A2F97620BBF825 /* AnsibleWarpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnsibleWarpApp.swift; sourceTree = "<group>"; };
-		DA76C5D819B9918DAF73EBFE /* Ansible Warp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Ansible Warp.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		DD794C08B6C4E70C5A582BF9 /* Ansible Warp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "Ansible Warp.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		23441D0985A25E56D64601B0 /* Shellbridge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Shellbridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		271C027D77E6E8C4DE10AA9A /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		A0890759FA4A38F757AE7B36 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B742295353D7A54AE0397E7F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BC02C4F38F45D4BEAD15D529 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		BE1A2BF6F63039EB51839596 /* Shellbridge.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Shellbridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E4949491CD24C3CD6F9A89F5 /* ShellbridgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellbridgeApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
-		032B1EE73E32AE4CF717C282 /* Products */ = {
+		463A87BA44E5CDC5120D0DC3 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				DD794C08B6C4E70C5A582BF9 /* Ansible Warp.app */,
-				DA76C5D819B9918DAF73EBFE /* Ansible Warp.app */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		449FBBD6B6203ADAA6E09759 /* Sources */ = {
-			isa = PBXGroup;
-			children = (
-				6CA686A9BFFD150965049ECF /* Resources */,
-				A6DF121E20A2F97620BBF825 /* AnsibleWarpApp.swift */,
-				0F063A0F26B82EA8BD447811 /* ContentView.swift */,
-			);
-			path = Sources;
-			sourceTree = "<group>";
-		};
-		6CA686A9BFFD150965049ECF /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				396C77F26B4F586B5100A856 /* Assets.xcassets */,
+				B742295353D7A54AE0397E7F /* Assets.xcassets */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
 		};
-		C7D02C37C1BBA573FE6E65ED = {
+		7A417D333C0F3C61E1430821 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				EE481CAF1B81DCAFCD4A0130 /* Config */,
-				449FBBD6B6203ADAA6E09759 /* Sources */,
-				032B1EE73E32AE4CF717C282 /* Products */,
+				BE1A2BF6F63039EB51839596 /* Shellbridge.app */,
+				23441D0985A25E56D64601B0 /* Shellbridge.app */,
 			);
+			name = Products;
 			sourceTree = "<group>";
 		};
-		EE481CAF1B81DCAFCD4A0130 /* Config */ = {
+		95126323AB173D23D0923804 /* Config */ = {
 			isa = PBXGroup;
 			children = (
-				208BC0DB6013C8BD9AB339C6 /* Debug.xcconfig */,
-				25898E67A5DAEDBAF1558955 /* Release.xcconfig */,
+				BC02C4F38F45D4BEAD15D529 /* Debug.xcconfig */,
+				271C027D77E6E8C4DE10AA9A /* Release.xcconfig */,
 			);
 			path = Config;
+			sourceTree = "<group>";
+		};
+		E308107DDBB9F6AFF3E77BF0 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				463A87BA44E5CDC5120D0DC3 /* Resources */,
+				A0890759FA4A38F757AE7B36 /* ContentView.swift */,
+				E4949491CD24C3CD6F9A89F5 /* ShellbridgeApp.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		EE7099A6CE3B0266E137DEA2 = {
+			isa = PBXGroup;
+			children = (
+				95126323AB173D23D0923804 /* Config */,
+				E308107DDBB9F6AFF3E77BF0 /* Sources */,
+				7A417D333C0F3C61E1430821 /* Products */,
+			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		05360AD49A06C1CD86CD6E05 /* Ansible Warp macOS */ = {
+		52908A84961F3B1EFF53E818 /* Shellbridge macOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 79E12858C22EB571B931E4FC /* Build configuration list for PBXNativeTarget "Ansible Warp macOS" */;
+			buildConfigurationList = 48444F5F0AF540B2FC304B18 /* Build configuration list for PBXNativeTarget "Shellbridge macOS" */;
 			buildPhases = (
-				25B271F8C16A08851682F8B7 /* Sources */,
-				EDB525A55EA0557CD11C5947 /* Resources */,
+				D49BE68C5967FA4F870600D4 /* Sources */,
+				D3DDB3A6872A1D536C969E18 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = "Ansible Warp macOS";
+			name = "Shellbridge macOS";
 			packageProductDependencies = (
 			);
-			productName = "Ansible Warp macOS";
-			productReference = DA76C5D819B9918DAF73EBFE /* Ansible Warp.app */;
+			productName = "Shellbridge macOS";
+			productReference = 23441D0985A25E56D64601B0 /* Shellbridge.app */;
 			productType = "com.apple.product-type.application";
 		};
-		419411EC7064C8134F8F0F56 /* Ansible Warp iOS */ = {
+		F0188AF5F02F96054B995823 /* Shellbridge iOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 04913FF4CF4C6AF4BF9923F2 /* Build configuration list for PBXNativeTarget "Ansible Warp iOS" */;
+			buildConfigurationList = 5953E101469888D66B81B009 /* Build configuration list for PBXNativeTarget "Shellbridge iOS" */;
 			buildPhases = (
-				63E8ADC035B2D9F18A67ADF2 /* Sources */,
-				4370F346DD9B980D108F3942 /* Resources */,
+				2ED9E275AB0349E6163DEDB6 /* Sources */,
+				B2FACC6BC93CB3A9219C1C87 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = "Ansible Warp iOS";
+			name = "Shellbridge iOS";
 			packageProductDependencies = (
 			);
-			productName = "Ansible Warp iOS";
-			productReference = DD794C08B6C4E70C5A582BF9 /* Ansible Warp.app */;
+			productName = "Shellbridge iOS";
+			productReference = BE1A2BF6F63039EB51839596 /* Shellbridge.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		A54EDD310A4DF643BC765857 /* Project object */ = {
+		8DA79B2B555A3A63EB79DF23 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
-					05360AD49A06C1CD86CD6E05 = {
+					52908A84961F3B1EFF53E818 = {
 						DevelopmentTeam = KA5A6NN3PD;
 						ProvisioningStyle = Automatic;
 					};
-					419411EC7064C8134F8F0F56 = {
+					F0188AF5F02F96054B995823 = {
 						DevelopmentTeam = KA5A6NN3PD;
 						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = DEFFBF0853444B1E11427468 /* Build configuration list for PBXProject "Ansible Warp" */;
+			buildConfigurationList = 38F60203FAC7FFE9048387BF /* Build configuration list for PBXProject "Shellbridge" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
 			);
-			mainGroup = C7D02C37C1BBA573FE6E65ED;
+			mainGroup = EE7099A6CE3B0266E137DEA2;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 032B1EE73E32AE4CF717C282 /* Products */;
+			productRefGroup = 7A417D333C0F3C61E1430821 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				419411EC7064C8134F8F0F56 /* Ansible Warp iOS */,
-				05360AD49A06C1CD86CD6E05 /* Ansible Warp macOS */,
+				F0188AF5F02F96054B995823 /* Shellbridge iOS */,
+				52908A84961F3B1EFF53E818 /* Shellbridge macOS */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		4370F346DD9B980D108F3942 /* Resources */ = {
+		B2FACC6BC93CB3A9219C1C87 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0B8CE47304F51D3D2E9B6AFA /* Assets.xcassets in Resources */,
+				FDDABA8277BFC1E7C4E48360 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		EDB525A55EA0557CD11C5947 /* Resources */ = {
+		D3DDB3A6872A1D536C969E18 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5FA8F769EC5ED0565F5799E8 /* Assets.xcassets in Resources */,
+				407B8819297580BA27DBE7E2 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		25B271F8C16A08851682F8B7 /* Sources */ = {
+		2ED9E275AB0349E6163DEDB6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3B7EFB8652815896E9F1EBBB /* AnsibleWarpApp.swift in Sources */,
-				A05E395189BB2157583AAB67 /* ContentView.swift in Sources */,
+				B0DB31566251FF9CBFA7CDE5 /* ContentView.swift in Sources */,
+				9CD00EC2623B206D8F1577FA /* ShellbridgeApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		63E8ADC035B2D9F18A67ADF2 /* Sources */ = {
+		D49BE68C5967FA4F870600D4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F05EBE4D2ED15D123CA68CAA /* AnsibleWarpApp.swift in Sources */,
-				C5857E5785ECBD124E39861F /* ContentView.swift in Sources */,
+				EEE062D37D91592F0ECDB1FE /* ContentView.swift in Sources */,
+				F2563CEB19614FC50850DCE9 /* ShellbridgeApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		04C3BD7825991AC13EA5D14D /* Release */ = {
+		006DB4F84FA773B08AEEDA04 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = "Config/macOS-AppStore.entitlements";
-				COMBINE_HIDPI_IMAGES = YES;
-				INFOPLIST_FILE = "Generated/AnsibleWarp-macOS-Info.plist";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Generated/Shellbridge-iOS-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
-					"@executable_path/../Frameworks",
+					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.erichchampion.ansible-warp";
-				PRODUCT_NAME = "Ansible Warp";
-				SDKROOT = macosx;
+				PRODUCT_BUNDLE_IDENTIFIER = com.erichchampion.shellbridge;
+				PRODUCT_NAME = Shellbridge;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = Release;
+			name = Debug;
 		};
-		29980245D204A67D00825A6D /* Release */ = {
+		51F195AD1D31D1CFAB86B824 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 25898E67A5DAEDBAF1558955 /* Release.xcconfig */;
+			baseConfigurationReference = 271C027D77E6E8C4DE10AA9A /* Release.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -273,43 +273,9 @@
 			};
 			name = Release;
 		};
-		41F4978CDBBA61F44617080C /* Debug */ = {
+		59ECDD702CF579E90DEEAF23 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				INFOPLIST_FILE = "Generated/AnsibleWarp-iOS-Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.erichchampion.ansible-warp";
-				PRODUCT_NAME = "Ansible Warp";
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		CE21DED707700B22E35CEA2F /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				INFOPLIST_FILE = "Generated/AnsibleWarp-iOS-Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.erichchampion.ansible-warp";
-				PRODUCT_NAME = "Ansible Warp";
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		D60E8067A15CCC635E5108EC /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 208BC0DB6013C8BD9AB339C6 /* Debug.xcconfig */;
+			baseConfigurationReference = BC02C4F38F45D4BEAD15D529 /* Debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -380,19 +346,53 @@
 			};
 			name = Debug;
 		};
-		E17C06421CF3ED203262E6C9 /* Debug */ = {
+		7A1016AA8E351370D730B28D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Generated/Shellbridge-iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.erichchampion.shellbridge;
+				PRODUCT_NAME = Shellbridge;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9031CD912A0A938DF0E903AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Config/macOS-AppStore.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Generated/Shellbridge-macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.erichchampion.shellbridge;
+				PRODUCT_NAME = Shellbridge;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A63F9C51F8C0CA439D8E8D71 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				COMBINE_HIDPI_IMAGES = YES;
-				INFOPLIST_FILE = "Generated/AnsibleWarp-macOS-Info.plist";
+				INFOPLIST_FILE = "Generated/Shellbridge-macOS-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.erichchampion.ansible-warp";
-				PRODUCT_NAME = "Ansible Warp";
+				PRODUCT_BUNDLE_IDENTIFIER = com.erichchampion.shellbridge;
+				PRODUCT_NAME = Shellbridge;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -400,34 +400,34 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		04913FF4CF4C6AF4BF9923F2 /* Build configuration list for PBXNativeTarget "Ansible Warp iOS" */ = {
+		38F60203FAC7FFE9048387BF /* Build configuration list for PBXProject "Shellbridge" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				41F4978CDBBA61F44617080C /* Debug */,
-				CE21DED707700B22E35CEA2F /* Release */,
+				59ECDD702CF579E90DEEAF23 /* Debug */,
+				51F195AD1D31D1CFAB86B824 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		79E12858C22EB571B931E4FC /* Build configuration list for PBXNativeTarget "Ansible Warp macOS" */ = {
+		48444F5F0AF540B2FC304B18 /* Build configuration list for PBXNativeTarget "Shellbridge macOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				E17C06421CF3ED203262E6C9 /* Debug */,
-				04C3BD7825991AC13EA5D14D /* Release */,
+				A63F9C51F8C0CA439D8E8D71 /* Debug */,
+				9031CD912A0A938DF0E903AB /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		DEFFBF0853444B1E11427468 /* Build configuration list for PBXProject "Ansible Warp" */ = {
+		5953E101469888D66B81B009 /* Build configuration list for PBXNativeTarget "Shellbridge iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				D60E8067A15CCC635E5108EC /* Debug */,
-				29980245D204A67D00825A6D /* Release */,
+				006DB4F84FA773B08AEEDA04 /* Debug */,
+				7A1016AA8E351370D730B28D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = A54EDD310A4DF643BC765857 /* Project object */;
+	rootObject = 8DA79B2B555A3A63EB79DF23 /* Project object */;
 }

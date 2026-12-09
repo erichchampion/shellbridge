@@ -3,7 +3,7 @@
 #   docs/design/html/*.html     standalone boards
 #   docs/design/screens/*.png   boards rendered at 2x with headless Google Chrome
 #   docs/design/design-tokens.json and the color sets in Sources/Resources/Assets.xcassets
-# Optional: pass --zip to also write ansible-warp-design-handoff.zip to the current directory.
+# Optional: pass --zip to also write shellbridge-design-handoff.zip to the current directory.
 set -euo pipefail
 
 root=${0:A:h:h:h}
@@ -35,7 +35,7 @@ done
 pkill -f "user-data-dir=$profiles" 2>/dev/null || true
 
 if [[ ${1:-} == --zip ]]; then
-  out=$PWD/ansible-warp-design-handoff.zip
+  out=$PWD/shellbridge-design-handoff.zip
   rm -f "$out"
   (cd "$root" && zip -rqX "$out" docs/design Sources/Resources/Assets.xcassets -x '*.DS_Store' -x 'Sources/Resources/Assets.xcassets/AppIcon.appiconset/*')
   print "wrote $out"

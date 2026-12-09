@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "419411EC7064C8134F8F0F56"
-               BuildableName = "Ansible Warp.app"
-               BlueprintName = "Ansible Warp iOS"
-               ReferencedContainer = "container:Ansible Warp.xcodeproj">
+               BlueprintIdentifier = "52908A84961F3B1EFF53E818"
+               BuildableName = "Shellbridge.app"
+               BlueprintName = "Shellbridge macOS"
+               ReferencedContainer = "container:Shellbridge.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -32,10 +32,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "419411EC7064C8134F8F0F56"
-            BuildableName = "Ansible Warp.app"
-            BlueprintName = "Ansible Warp iOS"
-            ReferencedContainer = "container:Ansible Warp.xcodeproj">
+            BlueprintIdentifier = "52908A84961F3B1EFF53E818"
+            BuildableName = "Shellbridge.app"
+            BlueprintName = "Shellbridge macOS"
+            ReferencedContainer = "container:Shellbridge.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -57,10 +57,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "419411EC7064C8134F8F0F56"
-            BuildableName = "Ansible Warp.app"
-            BlueprintName = "Ansible Warp iOS"
-            ReferencedContainer = "container:Ansible Warp.xcodeproj">
+            BlueprintIdentifier = "52908A84961F3B1EFF53E818"
+            BuildableName = "Shellbridge.app"
+            BlueprintName = "Shellbridge macOS"
+            ReferencedContainer = "container:Shellbridge.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -76,10 +76,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "419411EC7064C8134F8F0F56"
-            BuildableName = "Ansible Warp.app"
-            BlueprintName = "Ansible Warp iOS"
-            ReferencedContainer = "container:Ansible Warp.xcodeproj">
+            BlueprintIdentifier = "52908A84961F3B1EFF53E818"
+            BuildableName = "Shellbridge.app"
+            BlueprintName = "Shellbridge macOS"
+            ReferencedContainer = "container:Shellbridge.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>

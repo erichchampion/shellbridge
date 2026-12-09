@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct AnsibleWarpApp: App {
+struct ShellbridgeApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
