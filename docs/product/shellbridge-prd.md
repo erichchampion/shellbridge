@@ -1,18 +1,18 @@
-# Ansible Warp: Product Requirements Document
+# Shellbridge: Product Requirements Document
 
 | | |
 |---|---|
 | **Status** | Draft v0.1, for review |
 | **Date** | 2026-12-05 |
 | **Owner** | Product |
-| **Engineering reference** | [Architectural specification](../architecture/ansible-warp-spec.md) (v0.2) |
+| **Engineering reference** | [Architectural specification](../architecture/shellbridge-spec.md) (v0.2) |
 | **Platforms** | iPhone and iPad (iOS/iPadOS 18+), Mac (macOS 15+) |
 
 ---
 
 ## 1. Summary
 
-Ansible Warp is one native app for reaching remote machines from iPhone, iPad and Mac. It combines three tools that people usually buy and configure separately:
+Shellbridge is one native app for reaching remote machines from iPhone, iPad and Mac. It combines three tools that people usually buy and configure separately:
 
 - an **SSH terminal**
 - an **SFTP file manager**
@@ -202,7 +202,7 @@ Priorities: **P0** = must ship in v1. **P1** = should ship in v1 and can slip to
 
 ## 7. Competitive landscape (qualitative)
 
-| Category | Examples | Where Ansible Warp differs |
+| Category | Examples | Where Shellbridge differs |
 |---|---|---|
 | SSH-focused clients | Termius, Blink Shell, Prompt, Secure ShellFish, La Terminal | Adds VNC and Screen Sharing in the same app and host list; no account required; no data collected. |
 | VNC / remote-desktop clients | Screens, Jump Desktop, RealVNC Viewer | Adds a first-class terminal and SFTP. |
@@ -277,7 +277,7 @@ If sync is put behind payment, it changes only the UI; the architecture is unaff
 
 | # | Risk | Impact | Mitigation | Owner |
 |---|---|---|---|---|
-| R-1 | **Product name.** "Ansible" is a Red Hat trademark, and App Review may reject the name or a forced rename may follow later. | High: launch blocker. | Decide the name before public beta. Code and bundle IDs are already name-neutral. | Product / Legal |
+| R-1 | **Product name.** The name "Shellbridge" has not been cleared for trademark or App Store availability, and a forced rename may follow later. | High: launch blocker. | Clear the name before public beta. Code and bundle IDs are already name-neutral. | Product / Legal |
 | R-2 | **Older servers fail to connect.** The SSH stack is modern-first. | Medium: support load and bad reviews. | Legacy switch (S-10), clear error messages, test matrix, fallback transport plan (spec §6.2). | Eng |
 | R-3 | **VNC engine maturity.** The library is young; gaps include no-auth and Hextile. | Medium: some VNC servers won't work. | M3 spike first, contribute fixes upstream, fallback engine (spec §6.1). | Eng |
 | R-4 | **iOS backgrounding** drops sessions. | Medium: perceived unreliability. | Fast auto-reconnect, a tmux startup command, honest UI copy. Mosh in v2. | Eng / Design |
@@ -304,7 +304,7 @@ If sync is put behind payment, it changes only the UI; the architecture is unaff
 
 | PRD area | Spec sections |
 |---|---|
-| Hosts and sync (§5.1) | §3.1 WarpCore, §7 |
+| Hosts and sync (§5.1) | §3.1 ShellbridgeCore, §7 |
 | SSH (§5.2) | §6.2, §8 |
 | SFTP (§5.3) | §6.3, §8 |
 | VNC (§5.4) | §6.1 |

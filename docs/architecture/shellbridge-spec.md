@@ -1,4 +1,4 @@
-# Ansible Warp: Architectural Specification
+# Shellbridge: Architectural Specification
 
 **Status:** Draft v0.2 (2026-12-04). v0.2 replaces RoyalVNC, which was archived, with rootshell-vnc, raises the targets to iOS 18 / macOS 15, and applies a no-cost, permissive-license policy to every dependency (§11).
 **Scope:** VNC remote desktop, SSH terminal and SFTP file transfer for iOS, iPadOS and macOS
@@ -7,7 +7,7 @@
 
 ## 1. Purpose and scope
 
-Ansible Warp is a native remote-access client for Apple platforms. It aims to be fast, secure by default and consistent across iPhone, iPad and Mac. One codebase serves all three, with platform-specific UI where it makes a real difference.
+Shellbridge is a native remote-access client for Apple platforms. It aims to be fast, secure by default and consistent across iPhone, iPad and Mac. One codebase serves all three, with platform-specific UI where it makes a real difference.
 
 ### 1.1 Goals (v1)
 
@@ -41,7 +41,7 @@ The current scaffold (`project.yml`) is a starting point. Several of its setting
 | Keychain sharing / access group | none | Add one shared access group | Lets future extensions (File Provider, widgets) read credentials. |
 | Test targets | none | Add one test target per package, plus UI test targets | See §12. |
 
-**Naming risk.** The README already notes that "Ansible" is a Red Hat trademark. That is a product risk that sits outside this architecture, so it is tracked in §13.
+**Naming risk.** Name availability and trademark clearance for "Shellbridge" are a product risk that sits outside this architecture, so they are tracked in §13.
 
 ---
 
@@ -55,17 +55,17 @@ graph TD
         UI[SwiftUI shell<br/>navigation, windows, settings]
     end
     subgraph Feature["Feature packages"]
-        TERM[WarpTerminal<br/>SwiftTerm bridge]
-        VNCUI[WarpVNC<br/>rootshell-vnc adapter + renderer]
-        FILES[WarpFiles<br/>SFTP browser + transfer queue]
+        TERM[ShellbridgeTerminal<br/>SwiftTerm bridge]
+        VNCUI[ShellbridgeVNC<br/>rootshell-vnc adapter + renderer]
+        FILES[ShellbridgeFiles<br/>SFTP browser + transfer queue]
     end
     subgraph Protocol["Protocol packages"]
-        SSH[WarpSSH<br/>SSHTransport protocol<br/>CitadelTransport]
+        SSH[ShellbridgeSSH<br/>SSHTransport protocol<br/>CitadelTransport]
     end
     subgraph Foundation["Foundation packages"]
-        SEC[WarpSecurity<br/>Keychain, Secure Enclave, known hosts]
-        NET[WarpTransport<br/>Network.framework, reachability]
-        CORE[WarpCore<br/>domain model, persistence, logging]
+        SEC[ShellbridgeSecurity<br/>Keychain, Secure Enclave, known hosts]
+        NET[ShellbridgeTransport<br/>Network.framework, reachability]
+        CORE[ShellbridgeCore<br/>domain model, persistence, logging]
     end
 
     UI --> TERM & VNCUI & FILES
@@ -82,16 +82,16 @@ graph TD
 
 | Package | Responsibilities | Third-party dependencies |
 |---|---|---|
-| **WarpCore** | Domain model: `HostProfile`, `CredentialRef`, `SessionDescriptor`, `ProtocolKind`. SwiftData schema and migrations. Error taxonomy. `os.Logger` categories. The `RemoteSession` / `SessionFactory` protocols (§4). | None |
-| **WarpSecurity** | Keychain CRUD for passwords and imported keys. Secure Enclave key generation. Biometric gating. OpenSSH key import and export (PEM / OpenSSH format, passphrase decryption). Known-hosts store and the TOFU policy. Storage for VNC and ARD passwords. | swift-crypto / CryptoKit |
-| **WarpTransport** | Network.framework (`NWConnection`) helpers for VNC sockets. Reachability (`NWPathMonitor`). Keepalive and reconnect policy. Proxy support (SOCKS5, HTTP CONNECT) as a later phase. | None |
-| **WarpSSH** | The `SSHTransport` protocol and the `CitadelTransport` implementation. Covers connect, auth, PTY shell, exec, local and remote port forwarding, jump-host chaining and SFTP subsystem access. Maps errors into WarpCore types. | Citadel, swift-nio-ssh, SwiftNIO |
-| **WarpTerminal** | Wraps SwiftTerm `TerminalView`: UIKit on iOS, AppKit on macOS. Bridges `TerminalViewDelegate` to an SSH shell channel. Themes, fonts, keyboard accessory bar, and session recording to asciinema `.cast`. | SwiftTerm |
-| **WarpVNC** | The `VNCEngine` protocol and the `RootshellVNCEngine` implementation, which adapts rootshell-vnc into an async framebuffer/state stream. `FramebufferRenderer` protocol (Metal). Input translation for touch, pointer and keyboard. Clipboard bridge. | rootshell-vnc (pulls in SwiftNIO, SwiftNIO SSL, SwiftNIO Transport Services and attaswift/BigInt) |
-| **WarpFiles** | SFTP directory model, transfer queue (concurrency, progress, resume, retry), conflict policy, and remote↔local path mapping. File Provider integration is a later phase. | (through WarpSSH) |
+| **ShellbridgeCore** | Domain model: `HostProfile`, `CredentialRef`, `SessionDescriptor`, `ProtocolKind`. SwiftData schema and migrations. Error taxonomy. `os.Logger` categories. The `RemoteSession` / `SessionFactory` protocols (§4). | None |
+| **ShellbridgeSecurity** | Keychain CRUD for passwords and imported keys. Secure Enclave key generation. Biometric gating. OpenSSH key import and export (PEM / OpenSSH format, passphrase decryption). Known-hosts store and the TOFU policy. Storage for VNC and ARD passwords. | swift-crypto / CryptoKit |
+| **ShellbridgeTransport** | Network.framework (`NWConnection`) helpers for VNC sockets. Reachability (`NWPathMonitor`). Keepalive and reconnect policy. Proxy support (SOCKS5, HTTP CONNECT) as a later phase. | None |
+| **ShellbridgeSSH** | The `SSHTransport` protocol and the `CitadelTransport` implementation. Covers connect, auth, PTY shell, exec, local and remote port forwarding, jump-host chaining and SFTP subsystem access. Maps errors into ShellbridgeCore types. | Citadel, swift-nio-ssh, SwiftNIO |
+| **ShellbridgeTerminal** | Wraps SwiftTerm `TerminalView`: UIKit on iOS, AppKit on macOS. Bridges `TerminalViewDelegate` to an SSH shell channel. Themes, fonts, keyboard accessory bar, and session recording to asciinema `.cast`. | SwiftTerm |
+| **ShellbridgeVNC** | The `VNCEngine` protocol and the `RootshellVNCEngine` implementation, which adapts rootshell-vnc into an async framebuffer/state stream. `FramebufferRenderer` protocol (Metal). Input translation for touch, pointer and keyboard. Clipboard bridge. | rootshell-vnc (pulls in SwiftNIO, SwiftNIO SSL, SwiftNIO Transport Services and attaswift/BigInt) |
+| **ShellbridgeFiles** | SFTP directory model, transfer queue (concurrency, progress, resume, retry), conflict policy, and remote↔local path mapping. File Provider integration is a later phase. | (through ShellbridgeSSH) |
 | **App** | SwiftUI navigation (sidebar of hosts → session view). Multi-window on macOS and iPadOS. Settings. Acknowledgements screen. `UIViewRepresentable` / `NSViewRepresentable` hosts for the terminal and framebuffer views. | None |
 
-**Dependency rule:** arrows point downward only. Protocol packages never import UI frameworks. Feature packages never import each other. Only `WarpSSH` imports Citadel or NIOSSH, and only `WarpVNC` imports rootshell-vnc. Everything above them sees just the `SSHTransport` and `VNCEngine` protocols, which keeps both libraries swappable (§6.1, §6.2.1).
+**Dependency rule:** arrows point downward only. Protocol packages never import UI frameworks. Feature packages never import each other. Only `ShellbridgeSSH` imports Citadel or NIOSSH, and only `ShellbridgeVNC` imports rootshell-vnc. Everything above them sees just the `SSHTransport` and `VNCEngine` protocols, which keeps both libraries swappable (§6.1, §6.2.1).
 
 **Shared networking stack.** Citadel and rootshell-vnc both build on SwiftNIO, so the app ships a single networking runtime. Pin compatible SwiftNIO versions across both.
 
@@ -119,7 +119,7 @@ public protocol SessionFactory: Sendable {
 ```
 
 - The App owns a `SessionRegistry` that maps each `ProtocolKind` to its `SessionFactory` and to a SwiftUI view builder for that kind of session.
-- **RDP (future):** add a `WarpRDP` package that wraps FreeRDP's C API behind a Swift module map. The FreeRDP core is Apache-2.0; its iOS port files are MPL-2.0, which is file-level copyleft, so keep any modified MPL files segregated. The package would reuse WarpVNC's `FramebufferRenderer` for the framebuffer and register an `rdp` factory. Nothing in WarpCore, WarpSecurity or the UI shell should need to change beyond adding the enum case.
+- **RDP (future):** add a `ShellbridgeRDP` package that wraps FreeRDP's C API behind a Swift module map. The FreeRDP core is Apache-2.0; its iOS port files are MPL-2.0, which is file-level copyleft, so keep any modified MPL files segregated. The package would reuse ShellbridgeVNC's `FramebufferRenderer` for the framebuffer and register an `rdp` factory. Nothing in ShellbridgeCore, ShellbridgeSecurity or the UI shell should need to change beyond adding the enum case.
 
 ---
 
@@ -128,11 +128,11 @@ public protocol SessionFactory: Sendable {
 - **Swift 6 strict concurrency** throughout.
 - **One actor per live session** (`SSHSessionActor`, `VNCSessionActor`). The actor owns protocol state and serializes commands such as resize, send-key and open-channel.
 - **Streams, not delegates, at package boundaries.** Callback- or delegate-based libraries (rootshell-vnc, SwiftTerm's `TerminalViewDelegate`) are adapted inside their package into `AsyncStream` / `AsyncThrowingStream` values:
-  - SSH stdout/stderr → `AsyncStream<[UInt8]>` → the terminal feeds them on the main actor. NIO `ByteBuffer` never crosses the `WarpSSH` boundary.
+  - SSH stdout/stderr → `AsyncStream<[UInt8]>` → the terminal feeds them on the main actor. NIO `ByteBuffer` never crosses the `ShellbridgeSSH` boundary.
   - VNC framebuffer dirty rects → `AsyncStream<FramebufferUpdate>` → the renderer.
   - Session state → `AsyncStream<SessionState>` → the UI.
 - **The UI is `@MainActor`.** View models are `@Observable` classes isolated to the main actor.
-- **NIO event loops** stay inside `WarpSSH`. Citadel already exposes `async` APIs, so no `EventLoopFuture` crosses the package boundary.
+- **NIO event loops** stay inside `ShellbridgeSSH`. Citadel already exposes `async` APIs, so no `EventLoopFuture` crosses the package boundary.
 - **Cancellation.** Closing a tab or window cancels the session's root `Task`. That tears down channels in order (shell → SFTP → forwards → connection) and finishes every stream.
 - **Backpressure.**
   - Terminal output is coalesced per display frame before `feed(byteArray:)`.
@@ -164,7 +164,7 @@ public protocol SessionFactory: Sendable {
 - Package maturity: tags around 0.1.3, and tags up to 0.1.2 carried unsafe build flags, so pin a version of 0.1.3 or later.
 - The public API surface for headless use, meaning a connection plus framebuffer callbacks without its SwiftUI views.
 
-**Engine abstraction.** No WarpVNC type exposes rootshell-vnc types. The engine can therefore be replaced by a RoyalVNC fork, or extended upstream, without UI changes:
+**Engine abstraction.** No ShellbridgeVNC type exposes rootshell-vnc types. The engine can therefore be replaced by a RoyalVNC fork, or extended upstream, without UI changes:
 
 ```swift
 public protocol VNCEngine: Sendable {
@@ -178,7 +178,7 @@ public protocol VNCEngine: Sendable {
 }
 ```
 
-**Rendering.** WarpVNC owns a `FramebufferRenderer` protocol so that the same pipeline can serve RDP later.
+**Rendering.** ShellbridgeVNC owns a `FramebufferRenderer` protocol so that the same pipeline can serve RDP later.
 - **M3 decision point:** either adopt rootshell-vnc's `RFBRendering` behind that protocol, or use our own Metal renderer. Prefer the library's renderer if it handles partial updates and the HEVC/DCT paths well, because it already handles Apple's video encodings.
 - **Our own Metal renderer**, if built:
   1. One `MTLTexture` the size of the remote desktop. Dirty-region uploads with `replace(region:)`, coalesced per display-link tick.
@@ -273,13 +273,13 @@ Agent forwarding and FIDO/`sk-` keys are deferred (§13).
 
 #### 6.2.4 Host-key verification
 
-- A known-hosts store in WarpSecurity keyed by `host:port` holds the algorithm, the public key and the first-seen date.
+- A known-hosts store in ShellbridgeSecurity keyed by `host:port` holds the algorithm, the public key and the first-seen date.
 - **First use:** show the SHA-256 fingerprint and randomart, and require an explicit "Trust" (TOFU).
 - **Key mismatch:** block hard and show old and new fingerprints. Replacing the key takes a deliberate action. There is no "connect anyway" button.
 - Import from `~/.ssh/known_hosts` is available on macOS when the user selects the file.
 - Implemented as an `SSHHostKeyValidator.custom` delegate. `.acceptAnything()` is banned outside tests by a lint rule.
 
-#### 6.2.5 Terminal (WarpTerminal)
+#### 6.2.5 Terminal (ShellbridgeTerminal)
 
 **Library:** SwiftTerm (MIT, v1.15.0 as of July 2026). It ships a UIKit `TerminalView` on iOS and an AppKit `TerminalView` on macOS. It also has an **optional Metal (GPU) renderer** on macOS, iOS and visionOS, which should be enabled and evaluated for throughput in M1.
 
@@ -303,7 +303,7 @@ Agent forwarding and FIDO/`sk-` keys are deferred (§13).
 - **License:** MIT, but Ghostty's own bundled libraries and fonts are "not covered" by the package notices. Upstream Ghostty's bash/zsh shell integration is **GPLv3** and is deliberately not shipped by libghostty-spm. A license audit of the built XCFramework is required before adoption (§11.1).
 - It stays out of v1 because the upstream API is still changing and has no tagged releases; consumers pin exact Ghostty revisions.
 
-The WarpTerminal boundary (bytes in, bytes out, size events) keeps a later swap contained.
+The ShellbridgeTerminal boundary (bytes in, bytes out, size events) keeps a later swap contained.
 
 #### 6.2.6 Port forwarding
 
@@ -311,7 +311,7 @@ The WarpTerminal boundary (bytes in, bytes out, size events) keeps a later swap 
 - Dynamic (`-D`, SOCKS) is deferred.
 - On iOS, forwards work only while the app is in the foreground. The UI says this explicitly (§8).
 
-### 6.3 SFTP (WarpFiles)
+### 6.3 SFTP (ShellbridgeFiles)
 
 - **Browser model:**
   - Directory listings cached per session, with invalidation on mutation and an explicit refresh.
@@ -337,7 +337,7 @@ The WarpTerminal boundary (bytes in, bytes out, size events) keeps a later swap 
 
 | Data | Store | Sync |
 |---|---|---|
-| Host profiles, groups, tags, terminal and VNC preferences | SwiftData (WarpCore schema, versioned migrations) | Optional, through CloudKit (SwiftData's CloudKit integration, private database) |
+| Host profiles, groups, tags, terminal and VNC preferences | SwiftData (ShellbridgeCore schema, versioned migrations) | Optional, through CloudKit (SwiftData's CloudKit integration, private database) |
 | Passwords, imported private keys, key passphrases | Keychain (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` by default) | Only if the user opts into iCloud Keychain sync per item. Opting in re-saves the item as a separate synchronizable item (`kSecAttrSynchronizable = true` with `kSecAttrAccessibleAfterFirstUnlock`), because a `ThisDeviceOnly` item can't be synchronizable. |
 | Secure Enclave keys | Secure Enclave (Keychain reference) | **Never.** Bound to the device. Each device has its own key, and the app helps the user deploy its public key. |
 | Known hosts | SwiftData | Synced only if the user opts in. A host-key entry that arrives by sync and is **new or changed** for a host already trusted on this device does not take effect until the user confirms it on that device. This keeps the §6.2.4 hard block from being bypassed by another device or by a compromised iCloud account. |
@@ -360,7 +360,7 @@ iOS suspends apps shortly after they are backgrounded. TCP connections, includin
   - **Reconnect automatically**: re-authenticate silently when the credential allows it without a prompt, and reopen the shell.
   - Show a clear "session reconnected; remote state may have changed" marker in the terminal.
 - **Recommendation to users:** run `tmux` or `screen` on the server. The app can attach automatically through an optional per-profile "startup command".
-- **Future option: Mosh** (UDP, roaming-tolerant). **swift-mosh** (`wiedymi/swift-mosh`, MIT, iOS 16+ / macOS 13+) is a pure-Swift implementation of the Mosh protocol, transport and crypto. It would sit in a `WarpMosh` package that registers a `mosh` session factory (§4). **License gate:** the original Mosh is GPLv3, and swift-mosh's README doesn't say whether it is an independent implementation. Confirm its provenance before adopting it; if that can't be confirmed, a clean-room implementation from the protocol description is the alternative. Mosh bootstraps over SSH, so it would reuse `WarpSSH`. Out of scope for v1.
+- **Future option: Mosh** (UDP, roaming-tolerant). **swift-mosh** (`wiedymi/swift-mosh`, MIT, iOS 16+ / macOS 13+) is a pure-Swift implementation of the Mosh protocol, transport and crypto. It would sit in a `ShellbridgeMosh` package that registers a `mosh` session factory (§4). **License gate:** the original Mosh is GPLv3, and swift-mosh's README doesn't say whether it is an independent implementation. Confirm its provenance before adopting it; if that can't be confirmed, a clean-room implementation from the protocol description is the alternative. Mosh bootstraps over SSH, so it would reuse `ShellbridgeSSH`. Out of scope for v1.
 - **No background-audio or location tricks** to keep sockets alive. These are App Review risks and are not allowed.
 
 ---
@@ -450,7 +450,7 @@ Every shipped dependency, **including transitive ones**, must meet all of these 
 | Layer | Approach |
 |---|---|
 | Unit tests (per package, Swift Testing) | Known-hosts policy, key import/export round-trips, keysym mapping, transfer-queue resume math, framebuffer dirty-rect coalescing, and SwiftData migrations. |
-| Protocol contract tests | An in-memory `SSHTransport` fake drives WarpTerminal and WarpFiles without a network. |
+| Protocol contract tests | An in-memory `SSHTransport` fake drives ShellbridgeTerminal and ShellbridgeFiles without a network. |
 | Integration matrix (Docker, run on CI and locally) | OpenSSH current and oldest supported; Dropbear; a server limited to CTR/CBC/RSA (to confirm the legacy toggle, the clear failure message and the §6.2.2 mitigation order); a jump-host topology; SFTP with large files and interrupted transfers; TigerVNC, x11vnc and a tight-encoding server; a password-protected VNC server; a no-auth VNC server and a Hextile-only server (rootshell-vnc gap check); a VeNCrypt/TLS server. |
 | Manual / device matrix | macOS Screen Sharing (ARD auth, including SRP and the HEVC/DCT encodings) from iPhone, iPad and Mac. Background/foreground reconnect on a real device. Hardware keyboard layouts (US, DE, JIS). |
 | Fuzzing | VNC server-message parsing via rootshell-vnc entry points with malformed rectangles and encodings. Terminal feed with random byte streams (in addition to SwiftTerm's own fuzzing). |
@@ -464,13 +464,13 @@ Every shipped dependency, **including transitive ones**, must meet all of these 
 | # | Risk / question | Impact | Mitigation / next step |
 |---|---|---|---|
 | R1 | **SSH algorithm coverage.** NIOSSH bundles only AES-GCM and Ed25519/ECDSA. Citadel adds opt-in AES-CTR, DH group14 and RSA user auth. ChaCha20 and RSA host keys are undocumented. | Can't connect to some legacy servers or appliances. | M1 spike: run the integration matrix with Citadel's `SSHAlgorithms.all`. If it falls short, implement our own chacha20-poly1305 / aes-ctr transport-protection types. `LibSSH2Transport` (BSD-3-Clause) is the last resort. |
-| R2 | **Citadel maintenance.** Releases are active (0.12.0, 0.12.1), but RSA depends on a NIOSSH fork and the project has a small maintainer base. | We might have to fork or maintain it. | Pin a release. Only `WarpSSH` imports it, so a fork or a switch to libssh2 stays contained. Citadel also depends on a third-party swift-nio-ssh fork (§11.2), so review it on every bump. |
+| R2 | **Citadel maintenance.** Releases are active (0.12.0, 0.12.1), but RSA depends on a NIOSSH fork and the project has a small maintainer base. | We might have to fork or maintain it. | Pin a release. Only `ShellbridgeSSH` imports it, so a fork or a switch to libssh2 stays contained. Citadel also depends on a third-party swift-nio-ssh fork (§11.2), so review it on every bump. |
 | R3 | **rootshell-vnc maturity and coverage.** The package is young (0.1.x) and built for one app. No-auth, Hextile, RRE and CoRRE are not listed. Its headless API is unverified. | VNC gaps with some servers, or API churn. | M3 spike against the full VNC matrix. Pin 0.1.3 or later. Contribute missing encodings upstream (MIT), or fall back to a RoyalVNC fork behind `VNCEngine`. |
 | R3a | **RoyalVNC archived** (2026-10-05). | No upstream fixes if we fall back to it. | Fallback only. Any fork would be maintained in-house. |
 | R4 | **iOS backgrounding.** Sessions drop in the background. | User frustration. | Fast reconnect, tmux guidance, clear UI (§8). Mosh is a later option. |
 | R5 | **`BGContinuedProcessingTask` availability and behavior** for SFTP. | Long transfers interrupted on iOS. | Verify in M2. Fall back to checkpoint and resume. |
 | R6 | **Export compliance.** `ITSAppUsesNonExemptEncryption` is currently `false`. | Submission or legal issue. | Get a determination before the first TestFlight build (§2). |
-| R7 | **Trademark.** "Ansible" is a Red Hat mark. | Rejection or forced rename. | Resolve the product name before any public release. Keep the bundle ID and module names (`Warp*`) independent of the brand. |
+| R7 | **Trademark.** "Shellbridge" is not yet cleared. | Rejection or forced rename. | Run a trademark search and confirm App Store name availability before any public release. Keep the bundle ID and module names (`Shellbridge*`) independent of the brand. |
 | R8 | **License compliance.** A transitive dependency could introduce a non-permissive license. | Forced removal or legal exposure. | CI license gate (§11.1). Audit libghostty and swift-mosh before adoption. |
 | Q1 | Agent forwarding, FIDO2 / `sk-ecdsa` keys, certificates (`*-cert-v01`). | Feature gaps for advanced users. | Post-v1. Check NIOSSH and Citadel support for each. |
 | Q2 | Monetization model (one-time vs subscription). | Affects whether CloudKit sync is gated. | Product decision; no architectural impact. |
@@ -483,11 +483,11 @@ Every shipped dependency, **including transitive ones**, must meet all of these 
 | Milestone | Scope | Exit criteria |
 |---|---|---|
 | **M0: Baseline** | The §2 project changes. `Packages/` skeleton with empty packages wired into `project.yml`. SwiftData schema v1. Host list UI. Test targets. CI build for both platforms. | Both schemes build and test green. The sandboxed macOS build can open an outbound socket. |
-| **M1: SSH terminal** | WarpSecurity (Keychain, Secure Enclave, known hosts), WarpSSH (`CitadelTransport`), WarpTerminal (with the SwiftTerm Metal renderer evaluated). Jump hosts. Local and remote forwards. Reconnect. Legacy-algorithm toggle. **R1 spike** (Citadel opt-in algorithms, then the custom-cipher decision). CI license gate in place. | Connects to the full OpenSSH matrix. TOFU flow complete. Secure Enclave key deploy and login works end to end. |
-| **M2: SFTP** | WarpFiles browser, transfer queue, resume, drag and drop, background transfer strategy. | A 5 GB transfer survives interruption and resumes, verified by hash. |
+| **M1: SSH terminal** | ShellbridgeSecurity (Keychain, Secure Enclave, known hosts), ShellbridgeSSH (`CitadelTransport`), ShellbridgeTerminal (with the SwiftTerm Metal renderer evaluated). Jump hosts. Local and remote forwards. Reconnect. Legacy-algorithm toggle. **R1 spike** (Citadel opt-in algorithms, then the custom-cipher decision). CI license gate in place. | Connects to the full OpenSSH matrix. TOFU flow complete. Secure Enclave key deploy and login works end to end. |
+| **M2: SFTP** | ShellbridgeFiles browser, transfer queue, resume, drag and drop, background transfer strategy. | A 5 GB transfer survives interruption and resumes, verified by hash. |
 | **M3: VNC** | The `VNCEngine` protocol plus `RootshellVNCEngine`, the renderer decision (§6.1), input mapping, clipboard, ARD/SRP auth. **R3 spike first.** | Meets the 60 fps LAN budget. Works against macOS Screen Sharing, TigerVNC and x11vnc. |
 | **M4: Polish and sync** | CloudKit profile sync, themes, recordings, acknowledgements screen, accessibility pass, File Provider extension (stretch). | App Store submission ready. |
-| **Future** | RDP (`WarpRDP` on FreeRDP), Mosh (`WarpMosh` on swift-mosh), SOCKS dynamic forwarding, agent forwarding, libghostty terminal engine. | — |
+| **Future** | RDP (`ShellbridgeRDP` on FreeRDP), Mosh (`ShellbridgeMosh` on swift-mosh), SOCKS dynamic forwarding, agent forwarding, libghostty terminal engine. | — |
 
 ---
 

@@ -1,4 +1,4 @@
-name: Ansible Warp
+name: Shellbridge
 
 options:
   bundleIdPrefix: com.erichchampion
@@ -34,17 +34,17 @@ settings:
       VALIDATE_PRODUCT: YES
 
 targets:
-  Ansible Warp iOS:
+  Shellbridge iOS:
     type: application
     platform: iOS
-    productName: Ansible Warp
+    productName: Shellbridge
     sources:
       - path: Sources
     info:
-      path: Generated/AnsibleWarp-iOS-Info.plist
+      path: Generated/Shellbridge-iOS-Info.plist
       properties:
-        CFBundleDisplayName: Ansible Warp
-        CFBundleName: Ansible Warp
+        CFBundleDisplayName: Shellbridge
+        CFBundleName: Shellbridge
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
@@ -53,32 +53,32 @@ targets:
         ITSAppUsesNonExemptEncryption: false
     settings:
       base:
-        PRODUCT_NAME: Ansible Warp
-        PRODUCT_BUNDLE_IDENTIFIER: com.erichchampion.ansible-warp
+        PRODUCT_NAME: Shellbridge
+        PRODUCT_BUNDLE_IDENTIFIER: com.erichchampion.shellbridge
         TARGETED_DEVICE_FAMILY: '1,2'
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     scheme: {}
 
-  Ansible Warp macOS:
+  Shellbridge macOS:
     type: application
     platform: macOS
-    productName: Ansible Warp
+    productName: Shellbridge
     sources:
       - path: Sources
     info:
-      path: Generated/AnsibleWarp-macOS-Info.plist
+      path: Generated/Shellbridge-macOS-Info.plist
       properties:
-        CFBundleDisplayName: Ansible Warp
-        CFBundleName: Ansible Warp
+        CFBundleDisplayName: Shellbridge
+        CFBundleName: Shellbridge
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         LSApplicationCategoryType: public.app-category.utilities
         NSHighResolutionCapable: true
-        NSHumanReadableCopyright: © 2026 Ansible Warp
+        NSHumanReadableCopyright: © 2026 Shellbridge
         ITSAppUsesNonExemptEncryption: false
     settings:
       base:
-        PRODUCT_NAME: Ansible Warp
-        PRODUCT_BUNDLE_IDENTIFIER: com.erichchampion.ansible-warp
+        PRODUCT_NAME: Shellbridge
+        PRODUCT_BUNDLE_IDENTIFIER: com.erichchampion.shellbridge
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       configs:
         Debug:

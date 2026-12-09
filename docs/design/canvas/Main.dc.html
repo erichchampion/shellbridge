@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ansible Warp foundations</title>
+<title>Shellbridge foundations</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -18,8 +18,8 @@ a{color:#007C89}a:hover{color:#005A63}
 <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; border-bottom: 1px solid #D2D2D7; padding-bottom: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #007C89">Design spec · v0.1 · iOS 18 / iPadOS 18 / macOS 15</p>
-<h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Ansible Warp</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #515154">Native Apple look built on SF Pro, SF Symbols and system materials, with one accent: Warp Teal. Every screen ships in light and dark mode. The terminal and the remote desktop run edge to edge; the app's own UI stays calm around them.</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Shellbridge</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #515154">Native Apple look built on SF Pro, SF Symbols and system materials, with one accent: Bridge Teal. Every screen ships in light and dark mode. The terminal and the remote desktop run edge to edge; the app's own UI stays calm around them.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #515154; text-align: right">
 <span>Sources: PRD v0.1 · Architecture spec v0.2</span>
@@ -123,7 +123,7 @@ class Component extends DCLogic {
   renderVals() {
     var sw = function (c) { return 'width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: ' + c; };
     var rows = [
-      ['accent', 'Warp Teal: tint, links, primary buttons', '#007C89', '#40C8E0'],
+      ['accent', 'Bridge Teal: tint, links, primary buttons', '#007C89', '#40C8E0'],
       ['background', 'Grouped screen background', '#F2F2F7', '#000000'],
       ['surface', 'Cards, rows, sidebar content', '#FFFFFF', '#1C1C1E'],
       ['surfaceRaised', 'Toolbars, accessory row, sheets', '#F9F9FB', '#2C2C2E'],
